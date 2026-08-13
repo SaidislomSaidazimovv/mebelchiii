@@ -1,0 +1,54 @@
+# ── Dependencies / build output ─────────────────────────────
+node_modules/
+dist/
+.vite/
+packages/*/dist/
+apps/app/dist/
+apps/app/ios/
+apps/app/android/
+
+# ── Environment / secrets ───────────────────────────────────
+.env
+.env.*
+!.env.local.example
+
+# ── OS / logs / editor ──────────────────────────────────────
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+
+# ── Generated / mining output ───────────────────────────────
+mined_*
+joint_decisions*
+*.unmatched.txt
+
+# ── Internal planning & strategy (kept local, not published) ─
+DB/
+CORE 1/
+CORE 2/
+CORE 3/
+Researches/
+Handover 03/
+UI Handover/
+UI Exploration/
+UI Examples liked/
+UI image Examples/
+Print Examples/
+Deck/
+MEBELCHI_INVESTMENT_MEMO.md
+
+# ── Internal engine / technical notes (kept local, not published) ─
+ENGINE_README.md
+FACTORY_CHECKLIST.md
+PERF_LEDGER.md
+catalog/CORE_DOCTRINE.md
+apps/app/store/
+
+# ── Proprietary / third-party heavy assets ──────────────────
+Example sets/
+catalog/packs/**/media/
+catalog/packs/**/media_samples/
+*.xlsx
+*.xls

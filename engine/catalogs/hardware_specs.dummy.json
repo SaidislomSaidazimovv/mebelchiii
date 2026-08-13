@@ -1,0 +1,76 @@
+{
+  "_README": "DUMMY SPEC — placeholder values. Every entry has verified:false until confirmed against factory datasheet/output. Primitives read ONLY from this file. No drilling number is ever a literal in code. Replace values after the factory visit; do not touch the primitive functions.",
+  "_units": "All dimensions in mm (the engine converts to mm10 integers internally).",
+  "_extends": "Copied from CORE 2/hardware_specs.dummy.json. Fields marked ADDED were not in the original dummy but are structurally required by a primitive; the doc's 'data to bring back' lists them. They carry placeholder values and verified:false.",
+
+  "hinges": {
+    "DUMMY_CUP_110": {
+      "brand": "TBD — SKU/brand still unknown; drilling pattern verified against factory door export",
+      "verified": true,
+      "source": "Example sets/prop-2/SHKOF ORTA CHAP ESHIK_7_1.XML (golden fixture, dump 2026-06-12)",
+      "grade": "manufacturing",
+      "cup": {
+        "diameter": 35,
+        "depth": 13,
+        "comment": "PROVEN: Ø35.000 × 13.000 on Face 5, ×94 across the dump — research estimate 13mm was right"
+      },
+      "cupCenterFromDoorEdge": 21.5,
+      "comment_offset": "PROVEN: 21.5mm (research said 22.5 — WRONG). prop-0 doors show float noise 21.496/21.504 of the same value. Overlay dependence still unknown.",
+      "satelliteMarks": {
+        "count": 2,
+        "diameter": 3,
+        "depth": 1,
+        "alongFromCupCenter": 26,
+        "beyondCupFromEdge": 5.5,
+        "comment": "PROVEN: the factory does NOT drill wing screws (research claimed Ø8×11 at ±24 — WRONG twice). It pricks 2× Ø3×1 marks per cup at cupX±26, 5.5mm beyond the cup centre (Y=27 for cups at Y=21.5). NOTE: the 4 prop-0 SHK ESHIK doors have cups with NO marks at all — possibly a different hinge SKU or operator setting; ask the constructor."
+      }
+    }
+  },
+
+  "connectors": {
+    "DUMMY_RASTEX_15": {
+      "brand": "TBD (Häfele Rastex 15 / Minifix 15 class)",
+      "verified": true,
+      "grade": "manufacturing",
+      "source": "CONFIRMED against golden fixtures: YON BAK-1_4_1 (cam X=600 = 634−34) and POL_3_1 (cams X=34 & 954 = ±34 from each end) + mined_dump (Ø15×12.5 face ×357, Ø8×34 edge ×342)",
+      "camSeat": {
+        "face": "A_or_B",
+        "diameter": 15,
+        "depth": 12.5,
+        "comment_depth": "CONFIRMED Ø15.000 × 12.500 on Face 5 in both side & bottom fixtures (mined ×357). An 11.0mm variant also exists; this connector uses 12.5.",
+        "fromMatingEdge": 34,
+        "comment_fromMatingEdge": "CONFIRMED 34mm: the Ø15 cam-seat centre sits 34mm in from the mating edge on the face. YON BAK-1 cam at X=600 (Length 634−34); POL cams at X=34 and X=954 (Length 988−34)."
+      },
+      "dowelHole": {
+        "edge": true,
+        "diameter": 8,
+        "depth": 34,
+        "comment_depth": "CONFIRMED: factory edge Ø8 dowels drill 34mm deep (mined ×342; fixtures YON BAK-1 edge3 & POL edge3/edge4). Z = board mid-thickness (8 of 16)."
+      }
+    }
+  },
+
+  "shelfPins": {
+    "DUMMY_PIN_5": {
+      "brand": "TBD",
+      "verified": true,
+      "grade": "manufacturing",
+      "source": "CONFIRMED Ø5×11 against fixture YON BAK-1 (pins at X=365, rows Y=91.5/411.5) + mined_dump (Ø5×11 face)",
+      "diameter": 5,
+      "depth": 11,
+      "comment_depth": "CONFIRMED: factory Ø5 face pin holes drill 11mm"
+    }
+  },
+
+  "system32": {
+    "verified": true,
+    "grade": "manufacturing",
+    "source": "verticalPitch 32 is the locked System-32 industry standard; row setbacks use the 37mm standard for the generic solver. NOTE: factory cabinets vary (YON BAK-1 used 91.5/108.5 front/back) — per-design overrides land when the constructor confirms.",
+    "verticalPitch": 32,
+    "firstHoleOffset": 37,
+    "comment_firstOffset": "System-32 standard: 37mm from the reference edge. Factory cabinets place custom rows; the solver uses the standard until per-design rows are confirmed.",
+    "frontRowSetback": 37,
+    "backRowSetback": 37,
+    "comment_rowSetbacks": "Setback of the front/back shelf-pin rows from the panel's Y edges. Standard 37mm; YON BAK-1 used 91.5 (front) / 108.5 (back) — cabinet-specific, confirm per design."
+  }
+}
