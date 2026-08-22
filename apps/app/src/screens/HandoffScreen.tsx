@@ -22,6 +22,7 @@ import { DrillSheet } from "../components/DrillSheet";
 import { VariantScene, type SceneApi } from "../three/VariantScene";
 import { FLOOR_COVERINGS } from "../model/floors";
 import { shareOrDownload as shareFile_ } from "../lib/shareFile";
+import { RASKROY } from "../config";
 import type { Cabinet } from "../model/cabinet";
 
 export function HandoffScreen() {
@@ -189,8 +190,9 @@ export function HandoffScreen() {
     // the cutting PLAN (PDF) + the DXF go to every workshop; the CNC drilling file + CSV spec
     // only when "advanced" is on (the ~95% who cut manually don't need them)
     const adv = settings.advancedExport;
-    const pdfBlob = await buildCutPdf();
-    const dxf = nestDXF(nestResult);
+    // РАСКРОЙ held for the next version — no cut plan / DXF in the share bundle (config.RASKROY).
+    const pdfBlob = RASKROY ? await buildCutPdf() : null;
+    const dxf = RASKROY ? nestDXF(nestResult) : null;
     const xml = adv ? runSWJ008(cabs) : null; // SWJ008 only if the safety gate passed
     const all: File[] = [];
     if (pdfBlob) all.push(new File([pdfBlob], "jihozla-раскрой.pdf", { type: "application/pdf" }));
@@ -467,8 +469,9 @@ export function HandoffScreen() {
         )}
       </div>
 
-      {/* Раскрой листов — the nested cut plan (saves material by packing parts economically) */}
-      {nestResult.sheets.length > 0 && (
+      {/* Раскрой листов — the nested cut plan (saves material by packing parts economically).
+          Held for the next version behind config.RASKROY (ЧПУ/SWJ008 is untouched). */}
+      {RASKROY && nestResult.sheets.length > 0 && (
         <>
           <div className="cost-sec-title">{t.handoff.nesting}</div>
           <div className="ho-stats">
@@ -553,9 +556,12 @@ export function HandoffScreen() {
 
       {settings.advancedExport && <button className="ho-download" onClick={downloadCSV} type="button">{t.handoff.csv}</button>}
 
-      <button className="ho-download ho-share" onClick={shareFiles} type="button">
-        <IconTelegram /> {t.handoff.share}
-      </button>
+      {/* Telegram share of the production package — held with раскрой (config.RASKROY). */}
+      {RASKROY && (
+        <button className="ho-download ho-share" onClick={shareFiles} type="button">
+          <IconTelegram /> {t.handoff.share}
+        </button>
+      )}
 
       <div className="cost-sec-title">{t.handoff.cutMap}</div>
       <div className="ho-table">

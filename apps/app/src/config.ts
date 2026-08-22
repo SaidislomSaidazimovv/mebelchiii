@@ -21,3 +21,17 @@
 //     paragraph to public/privacy.html.
 // ============================================================================
 export const AI_RENDER = false;
+
+// ============================================================================
+//  РАСКРОЙ (sheet-nesting cut plan) — HELD FOR THE NEXT VERSION.
+//
+//  This hides ONLY the раскрой (the "Раскрой листов" cut plan + its PDF/DXF
+//  downloads + the раскрой files in the final share). It does NOT touch ЧПУ /
+//  SWJ008 — that stays exactly as it is (its own button, already behind the
+//  advancedExport setting). Nothing is deleted; flip this to `true` to bring
+//  раскрой back in a later version.
+//
+//  Gated in: screens/HandoffScreen.tsx (the section + the share bundle),
+//  components/Footer.tsx (the final CTA), store.ts (the handoff `next()`).
+// ============================================================================
+export const RASKROY = false;

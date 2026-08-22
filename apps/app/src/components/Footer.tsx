@@ -1,6 +1,7 @@
 import { useStore, type Screen } from "../store";
 import { useT } from "../i18n/useT";
 import { QUIZ } from "../quiz/questions";
+import { RASKROY } from "../config";
 
 interface Cta {
   label: string;
@@ -29,7 +30,9 @@ function ctaFor(f: FooterT, screen: Screen, quiz: Record<string, string[]>, expo
     case "cost":
       return { label: f.toHandoff, disabled: false };
     case "handoff":
-      return { label: exported ? f.done : f.exportCnc, disabled: false };
+      // РАСКРОЙ held for the next version: the final CTA used to run the раскрой export, so with
+      // раскрой off the journey simply finishes ("Готово") instead of "Экспорт на ЧПУ".
+      return { label: !RASKROY || exported ? f.done : f.exportCnc, disabled: false };
     default:
       // home / projects render no journey footer; this is just for exhaustiveness
       return { label: f.next, disabled: false };

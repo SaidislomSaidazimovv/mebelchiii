@@ -46,6 +46,7 @@ import { roomOutlineMm, defaultOpenings, defaultOpeningHeight, fittingKind, wall
 import { defaultSurface, splitLeaf, colorLeaf, type Surface, type SurfPath } from "./model/walls";
 import { PERSIST_KEYS, loadProjectState, upsertProject, deleteProject, updateProjectMeta, newProjectId, allProjects, replaceAllProjects, type DesignState } from "./model/projects";
 import { runExport } from "./lib/handoffExport";
+import { RASKROY } from "./config";
 import { loadSettings, saveSettings, type Settings } from "./model/settings";
 import { supabase, isSupabaseConfigured } from "./lib/supabase";
 import { pullProfile, pushProfile, pullProjects, pushProject, deleteProjectCloud, pullSavedCabs, pushSavedCab, deleteSavedCabCloud } from "./lib/sync";
@@ -694,9 +695,10 @@ export const useStore = create<AppState>((set, get) => ({
         set({ screen: "handoff" });
         break;
       case "handoff":
-        // actually run the export/share (send SWJ008 + DXF + CSV to production) — not just
-        // flip a flag. Re-runnable, so a second tap shares again instead of doing nothing.
-        runExport();
+        // РАСКРОЙ held for the next version: the final CTA is "Готово" now and just finishes.
+        // (Flip config.RASKROY back on and this runs the export/share again.) ЧПУ/SWJ008 keeps
+        // its own on-screen button, untouched.
+        if (RASKROY) runExport();
         if (!s.exported) set({ exported: true });
         break;
     }
